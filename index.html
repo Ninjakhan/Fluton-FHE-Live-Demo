@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FluTon – Privacy Execution Demo</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #111735;
+      --primary: #4f7cff;
+      --secondary: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2a55;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      color: var(--secondary);
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    .demo-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f1533;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--primary);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .output {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #0f1533;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .demo-box {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <h1>Fluton Project – Private Execution Demo</h1>
+      <p>Confidential smart contract execution without revealing user data</p>
+    </header>
+
+    <!-- PROJECT WORK -->
+    <div class="card">
+      <h2>What Fluton Does</h2>
+      <ul>
+        <li>Fluton operates simultaneously across multiple chains. Your encrypted intents move freely between networks while remaining private end-to-end.</li>
+        <li>Executes smart contract logic privately using encrypted computation</li>
+        <li>Hides user inputs, balances, and execution results from public view</li>
+        <li>Only final verified output is revealed on-chain</li>
+        <li>Prevents front-running, copy trading, and strategy leaks</li>
+        <li>Designed for DeFi, games, identity, and enterprise use cases</li>
+      </ul>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <div class="card">
+      <h2>Live Demo (User Simulation)</h2>
+
+      <div class="demo-box">
+        <div>
+          <label>User Input (Private)</label>
+          <input id="userInput" type="text" placeholder="Enter secret value" />
+        </div>
+
+        <div>
+          <label>Execution Type</label>
+          <select id="execType">
+            <option>Private Transfer</option>
+            <option>Hidden Vote</option>
+            <option>Confidential DeFi Logic</option>
+          </select>
+        </div>
+      </div>
+
+      <button style="margin-top:16px" onclick="runDemo()">
+        Run Private Execution
+      </button>
+
+      <div id="output" class="output"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Built by <strong>Mobin</strong></p>
+      <p>
+        X (Twitter):
+        <a href="https://x.com/" target="_blank">@CryptoMobin11</a>
+      </p>
+      <p>Thanks for using the FluTon live demo 🚀</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function runDemo() {
+      const input = document.getElementById("userInput").value;
+      const type = document.getElementById("execType").value;
+      const output = document.getElementById("output");
+
+      if (!input) {
+        alert("Please enter a private value");
+        return;
+      }
+
+      output.style.display = "block";
+      output.innerHTML =
+        "✔ Execution Successful<br>" +
+        "Mode: " + type + "<br>" +
+        "Status: Input encrypted & processed privately<br>" +
+        "Public chain sees only verified output";
+    }
+  </script>
+
+</body>
+</html>
